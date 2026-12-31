@@ -1,0 +1,10 @@
+(load (merge-pathnames "interprete.lisp" *load-truename*))
+(in-package :pseudo-c)
+
+(let ((salida (run '((int a = 2 b = 4)
+                     (main ((printf (a + b))
+                            (a = 20)
+                            (printf (a + b)))))
+                   nil)))
+  (assert (equal salida '(6 24)))
+  (format t "~S~%" salida))
